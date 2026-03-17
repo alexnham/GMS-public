@@ -1,0 +1,177 @@
+{
+    "version": "0.1.0",
+    "name": "gms",
+    "constants": [
+        {
+            "name": "USER_TAG",
+            "type": "bytes",
+            "value": "[85, 83, 69, 82, 95, 83, 84, 65, 84, 69]"
+        }
+    ],
+    "instructions": [
+        {
+            "name": "initUser",
+            "accounts": [
+                {
+                    "name": "authority",
+                    "isMut": true,
+                    "isSigner": true
+                },
+                {
+                    "name": "userProfile",
+                    "isMut": true,
+                    "isSigner": false
+                },
+                {
+                    "name": "systemProgram",
+                    "isMut": false,
+                    "isSigner": false
+                }
+            ],
+            "args": [
+                {
+                    "name": "setNumber",
+                    "type": "string"
+                },
+                {
+                    "name": "setTime",
+                    "type": "string"
+                }
+            ]
+        },
+        {
+            "name": "activateText",
+            "accounts": [
+                {
+                    "name": "userProfile",
+                    "isMut": true,
+                    "isSigner": false
+                },
+                {
+                    "name": "authority",
+                    "isMut": true,
+                    "isSigner": true
+                },
+                {
+                    "name": "systemProgram",
+                    "isMut": false,
+                    "isSigner": false
+                }
+            ],
+            "args": [
+                {
+                    "name": "changeState",
+                    "type": "u8"
+                }
+            ]
+        },
+        {
+            "name": "setText",
+            "accounts": [
+                {
+                    "name": "userProfile",
+                    "isMut": true,
+                    "isSigner": false
+                },
+                {
+                    "name": "authority",
+                    "isMut": true,
+                    "isSigner": true
+                },
+                {
+                    "name": "systemProgram",
+                    "isMut": false,
+                    "isSigner": false
+                }
+            ],
+            "args": [
+                {
+                    "name": "changeNumber",
+                    "type": "string"
+                }
+            ]
+        },
+        {
+            "name": "setTime",
+            "accounts": [
+                {
+                    "name": "userProfile",
+                    "isMut": true,
+                    "isSigner": false
+                },
+                {
+                    "name": "authority",
+                    "isMut": true,
+                    "isSigner": true
+                },
+                {
+                    "name": "systemProgram",
+                    "isMut": false,
+                    "isSigner": false
+                }
+            ],
+            "args": [
+                {
+                    "name": "changeTime",
+                    "type": "string"
+                }
+            ]
+        },
+        {
+            "name": "setTextAndTime",
+            "accounts": [
+                {
+                    "name": "userProfile",
+                    "isMut": true,
+                    "isSigner": false
+                },
+                {
+                    "name": "authority",
+                    "isMut": true,
+                    "isSigner": true
+                },
+                {
+                    "name": "systemProgram",
+                    "isMut": false,
+                    "isSigner": false
+                }
+            ],
+            "args": [
+                {
+                    "name": "changeTime",
+                    "type": "string"
+                },
+                {
+                    "name": "changeNumber",
+                    "type": "string"
+                }
+            ]
+        }
+    ],
+    "accounts": [
+        {
+            "name": "UserProfile",
+            "type": {
+                "kind": "struct",
+                "fields": [
+                    {
+                        "name": "authority",
+                        "type": "publicKey"
+                    },
+                    {
+                        "name": "state",
+                        "type": "u8"
+                    },
+                    {
+                        "name": "phone",
+                        "type": "string"
+                    },
+                    {
+                        "name": "time",
+                        "type": "string"
+                    }
+                ]
+            }
+        }
+    ]
+}
